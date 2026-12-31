@@ -147,9 +147,23 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     )
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
-    private fun listener(onChange: (Int) -> Unit) = object : SeekBar.OnSeekBarChangeListener {
-        override fun onProgressChanged(bar: SeekBar?, progress: Int, fromUser: Boolean) {
-            onChange(progress)
+    private fun listener(onChange: (Int) -> Unit): SeekBar.OnSeekBarChangeListener {
+        return object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(
+                seekBar: SeekBar?,
+                progress: Int,
+                fromUser: Boolean
+            ) {
+                onChange(progress)
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {
+                // No action needed.
+            }
+
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {
+                // No action needed.
+            }
         }
-        override fun onStartTrackingTouch(bar: SeekBar?) {}
-        override fun private
+    }
+}
